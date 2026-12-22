@@ -1,0 +1,41 @@
+{
+ "game": "israel",
+ "data": "synthetic",
+ "epochs": 300,
+ "seed": 20260,
+ "draws": 4047,
+ "original_train_seconds": 3044,
+ "original_final_loss": 0.03471209853887558,
+ "original_final_keras_accuracy": 0.8502475023269653,
+ "original_last_shown": {
+  "n": 1,
+  "hits": 2,
+  "expected": 0.81,
+  "p": 0.17709688297923593,
+  "mean_hits": 2.0
+ },
+ "original_last20pct_in_sample": {
+  "n": 808,
+  "hits": 2292,
+  "expected": 758.43,
+  "p": 0.0,
+  "mean_hits": 2.8366336633663365
+ },
+ "original_keras_accuracy_all": 0.874009900990099,
+ "clean_test": {
+  "n": 810,
+  "hits": 756,
+  "expected": 767.19,
+  "p": 0.689052491980311,
+  "mean_hits": 0.9333333333333333,
+  "mean_distinct": 5.840740740740741
+ },
+ "clean_test_keras_accuracy": 0.16296296296296298,
+ "trivial_accuracy_last_main_is_max": 0.18641975308641975,
+ "random_baseline_test": {
+  "n": 810,
+  "hits": 777,
+  "expected": 788.11,
+  "p": 0.6858890682965672
+ }
+}

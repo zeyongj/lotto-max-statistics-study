@@ -1,30 +1,74 @@
-% ACL-format paper. This folder is self-contained: acl.sty and acl_natbib.bst (official ACL style
-% files, acl-org/acl-style-files) are included. On Overleaf, upload the whole paper/ folder and compile
-% main.tex with pdfLaTeX. Locally: pdflatex main && bibtex main && pdflatex main && pdflatex main
-\documentclass[11pt]{article}
-\usepackage[final]{acl}
-\usepackage{times}
-\usepackage{latexsym}
+% The American Statistician submission, built on the ASA journal LaTeX template
+% (ASA template as distributed with rticles, rstudio/rticles inst/rmarkdown/templates/asa).
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% !TeX program = pdfLaTeX
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{enumerate}
+\usepackage{natbib}
+\usepackage{textcomp}
+\usepackage{booktabs}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{microtype}
-\usepackage{booktabs}
-\usepackage{amsmath}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\AtBeginDocument{\def\harvardurl{\url}}
 
-\title{Auditing Lotto Max, 2019--2026: Randomness Tests Across a Format Change,
-a Pre-registered Prediction Control, and How Evaluation Errors Manufacture ``Skill''}
+% NOTE: To produce blinded version, replace "0" with "1" below.
+\newcommand{\blind}{1}
 
-\author{Zeyong Jin \\ Vancouver, BC \\ \small Statistics study only. Nothing here is guidance on buying lottery tickets.}
+% DON'T change margins - should be 1 inch all around.
+\addtolength{\oddsidemargin}{-.5in}%
+\addtolength{\evensidemargin}{-1in}%
+\addtolength{\textwidth}{1in}%
+\addtolength{\textheight}{1.7in}%
+\addtolength{\topmargin}{-1in}%
+
+\def\INPAPER{}
+\newcommand{\TITLE}{Auditing Lotto Max: Fair Draws and Manufactured Predictive Skill}
 
 \begin{document}
-\maketitle
 
+\def\spacingset#1{\renewcommand{\baselinestretch}%
+{#1}\small\normalsize} \spacingset{1}
+
+\if0\blind
+{
+  \title{\bf \TITLE}
+  \author{Zeyong Jin\thanks{The author received no specific funding for this work.}\hspace{.2cm}\\
+    Vancouver, British Columbia, Canada}
+  \maketitle
+} \fi
+
+\if1\blind
+{
+  \bigskip
+  \bigskip
+  \bigskip
+  \begin{center}
+    {\LARGE\bf \TITLE}
+  \end{center}
+  \medskip
+} \fi
+
+\bigskip
 \begin{abstract}
-We audit all 794 draws of Canada's national Lotto Max game from the start of twice-weekly 7-of-50 draws (14 May 2019) to 18 December 2026, treating the April 2026 switch to 7-of-52 as a structural break. The history was reconciled across four sources; reconciliation exposed a 39-draw block of wrong numbers in one source, a warning for any study that scrapes draw histories. Nine tests built for sampling without replacement, including a new block test for slowly drifting per-number bias, find no evidence against fairness in either format (all Holm-adjusted $p=1.0$). A pre-registered rolling-origin experiment over 724 held-out draws compares nine strategies, including a discounted Bayesian drift model and an anti-popularity picker, with a random baseline: none beats chance on matched numbers (smallest exact one-sided $p=0.12$) or on a proper log score, and the sample rules out lifts above about 0.11 matches per draw. On the same data, look-ahead leakage, best-of-many selection and seed re-rolling each produce ``significant'' skill. We also examine the claim that Ontario wins most jackpots: it does in raw counts, but whether it wins more than its share of sales cannot be tested with public data. We close with two pre-registered number sets for the 22 December 2026 draw, chosen only to avoid popular combinations.
+Claims that machine learning can predict lottery draws keep appearing with apparently strong evidence. We trace where that evidence comes from, using all 794 draws of Canada's national Lotto Max game from May 2019 to December 2026 and treating the April 2026 change from 7-of-50 to 7-of-52 as a structural break. Reconciling four sources exposed a 39-draw block of wrong numbers in one of them. Nine tests built for sampling without replacement find no evidence against fairness in either format. In a pre-registered experiment over 724 held-out draws, none of nine strategies beats a random baseline, and lifts above 0.11 matched numbers per draw are ruled out. We then reproduce three published or widely read prediction claims. Each looks skilful under its own protocol, where the evaluated draws were also training targets, and matches chance under a time-ordered split; a reported 95.5\% ``accuracy'' is a metric that rewards memorization. On fair data, look-ahead leakage, best-of-many selection and seed re-rolling each produce ``significant'' results. Finally, the belief that most jackpots are won in Ontario holds in raw counts but is explained by population share, and the sales data needed for a proper test are not public.
 \end{abstract}
 
+\noindent%
+{\it Keywords:} Data leakage; Forecast evaluation; Goodness of fit; Pre-registration; Reproducibility; Sampling without replacement
+\vfill
+
+\newpage
+\spacingset{1.9} % DON'T change the spacing!
+
 \section{Introduction}
-Lotto Max is one national game, administered by the Interprovincial Lottery Corporation (ILC) and sold by five regional operators across all provinces and territories \citep{wiki_ilc}. It is drawn by the ILC's random number generator every Tuesday and Friday \citep{olg2026}, so a single draw audit covers the whole country. Claims that machine learning can ``predict'' such draws circulate widely; for a fair draw they are false by construction. The scientifically interesting questions are different: (i) do the published draws look fair under tests with known power, (ii) can a pre-registered forecasting experiment be distinguished from chance, (iii) which evaluation mistakes create the impression of skill, and (iv) what can public data say about where prizes go?
+\label{sec:intro}
+Lotto Max is one national game, administered by the Interprovincial Lottery Corporation (ILC) and sold by five regional operators across all provinces and territories \citep{wiki_ilc}. It is drawn by the ILC's random number generator every Tuesday and Friday \citep{olg2026}, so a single audit of the draws covers the whole country. Claims that machine learning can ``predict'' such draws circulate widely; for a fair draw they are false by construction, yet they keep appearing with apparently strong evidence. This paper asks where that evidence comes from. We ask (i) whether the published draws look fair under tests with known power, (ii) whether a pre-registered forecasting experiment can be told apart from chance, (iii) whether published prediction claims survive reproduction under a clean protocol, and (iv) which evaluation errors create the impression of skill. We also test a popular belief about where jackpots are won. The audience we have in mind is anyone who teaches or reviews predictive modeling: a lottery is a setting where the true answer is known, so every apparent success is a diagnostic of the evaluation, not of the model.
+
+This is a statistics study. Nothing in it is guidance on buying lottery tickets; Lotto Max returns about 48 cents per dollar on average (Section~\ref{sec:game}).
 
 \input{previous_work_body}
 
@@ -33,7 +77,9 @@ Lotto Max is one national game, administered by the Interprovincial Lottery Corp
 From 14 May 2019 to 10 April 2026 a \$5 play bought three lines of 7 numbers from 1--50; since the 14 April 2026 draw a \$6 play buys four lines from 1--52, the jackpot cap rose from \$80M to \$90M, and \$100{,}000 MAXPLUS prizes were added \citep{olg2026,olg_conditions}. The share of each play allocated to prizes is \$2.40 of \$5 under the old conditions and \$2.88 of \$6 under the new ones, 48\% in both, so a player's long-run expected return is about 48 cents per dollar before rollovers and the value of free plays \citep{olg_conditions}. Table~\ref{tab:odds} recomputes per-line odds from combinatorics: one line wins 7/7 with probability $1/\binom{N}{7}$, which is 1 in 99,884,400 ($N{=}50$) and 1 in 133,784,560 ($N{=}52$); per play these are the official 1 in 33,294,800 and 1 in 33,446,140. Our 5/7 per-play figures (1 in 1,841.8 and 1,684.0) match the operator's. For the most common tiers the operator quotes expected wins per play, so our ``at least one'' figures for 3/7 and 4/7 differ slightly (for example 1 in 7.4 against 7.0).
 
 \begin{table}[t]
-\centering\small
+\centering
+\caption{Odds (1 in $x$) per line, computed exactly; a play is 3 lines (7 of 50) or 4 lines (7 of 52). ``+'' means the bonus number also matches.}
+\label{tab:odds}\small
 \begin{tabular}{lrr}
 \toprule
 Match (per line) & 7 of 50 & 7 of 52\\
@@ -48,24 +94,24 @@ Match (per line) & 7 of 50 & 7 of 52\\
 3/7 & 25.5 & 28.2\\
 \bottomrule
 \end{tabular}
-\caption{Odds (1 in $x$) per line, computed exactly; a play is 3 lines (7 of 50) or 4 lines (7 of 52). ``+'' means the bonus number also matches.}
-\label{tab:odds}
 \end{table}
 
 For the analysis the change is a structural break. We audit the two formats separately, and every model is format-aware: it is trained and evaluated only within one format, so numbers 51 and 52, which have no history before April 2026, are never scored against 7-of-50 data, and no model carries 7-of-50 frequencies into the new game.
 
 \section{Data and Reconciliation}
 \label{sec:data}
-We assembled every draw from 14 May 2019 to 18 December 2026: 722 draws in format E50 (7 of 50) and 72 in E52 (7 of 52). Sources were the lottizen.com yearly archives (2019--2022), a user-supplied table for 2023--2024, and lotteryguru.com for 2025--2026. Official operator pages could not be read in bulk from our environment (one is location-gated, one refused automated access). Every year from 2023 to 2026 matched the lottizen.com archive exactly, bonus numbers included, and 22 draws from 2025--2026 also matched news reports and a third aggregator.
+We assembled every draw from 14 May 2019 to 18 December 2026: 722 draws in format E50 (7 of 50) and 72 in E52 (7 of 52). Sources were the lottizen.com yearly archives (2019--2022), a privately compiled table for 2023--2024, and lotteryguru.com for 2025--2026. Official operator pages could not be read in bulk from our environment (one is location-gated, one refused automated access). Every year from 2023 to 2026 matched the lottizen.com archive exactly, bonus numbers included, and 22 draws from 2025--2026 also matched news reports and a third aggregator.
 
-Reconciliation mattered. A second user-supplied table for 2019--2023 disagreed with the archive on 33 of 346 overlapping draws, and on 11 more against the 2023 table. Thirty-nine of those (27 September 2022 to 7 February 2023) were a wholly different block of numbers; seven of them, checked against a third source, all agreed with the archive. The other five were single-number differences. In one (29 October 2021) a third source sided with the archive. In three (14 January, 6 March and 28 July 2020) a third source sided with the user table; we keep the archive values, as the study's owner chose the archive as the reference, and flag them in the data file. One (18 August 2020) has no third source. Four disputed numbers among 5,558 cannot move any result, but the 39-draw block would have contaminated every statistic: a scraped history should not be trusted without a second source.
+Reconciliation mattered. A second privately compiled table for 2019--2023 disagreed with the archive on 33 of 346 overlapping draws, and on 11 more against the 2023 table. Thirty-nine of those (27 September 2022 to 7 February 2023) were a wholly different block of numbers; seven of them, checked against a third source, all agreed with the archive. The other five were single-number differences. In one (29 October 2021) a third source sided with the archive. In three (14 January, 6 March and 28 July 2020) a third source sided with the compiled table; we keep the archive values, because the archive was fixed as the reference before disagreements were examined, and flag them in the data file. One (18 August 2020) has no third source. Four disputed numbers among 5,558 cannot move any result, but the 39-draw block would have contaminated every statistic: a scraped history should not be trusted without a second source.
 
 \section{Randomness Audit}
 \label{sec:audit}
 \paragraph{Tests.} Following our pre-registration, for each format we compute nine statistics: (1) Pearson $X^2$ on single-number counts, also with the \citet{genest2002} scaling $(N-1)X^2/(N-k)\sim\chi^2_{N-1}$; (2--3) $X^2$ on all pair and triple counts ($c=2,3$); (4) the order-statistic $Q$ of \citet{coronel2008}; (5) serial overlap with each of the previous ten draws; (6) Wald--Wolfowitz runs per number; (7) the mean draw sum; (8) the largest standardized single-number deviation, an exact family-wise test across numbers; and (9) a new drift statistic: each number's counts across eight consecutive blocks of the era, compared with its own era mean, which targets the slowly varying bias a worn ball set or a faulty machine would produce. All $p$-values are Monte Carlo from 5,000 fair histories of the same length, with Holm correction within each format. Bonus balls are tested separately.
 
 \begin{table}[t]
-\centering\small\setlength{\tabcolsep}{4pt}
+\centering
+\caption{Randomness audit. Monte Carlo $p$-values (5,000 fair histories). All Holm-adjusted $p$-values equal 1.0.}
+\label{tab:audit}\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
 \toprule
 & \multicolumn{2}{c}{E50 ($T{=}722$)} & \multicolumn{2}{c}{E52 ($T{=}72$)}\\
@@ -84,20 +130,20 @@ Drift, 8 blocks & 288.8 & .710 & 311.3 & .637\\
 Bonus $X^2$ (asympt.) & 48.1 & .510 & 53.7 & .373\\
 \bottomrule
 \end{tabular}
-\caption{Randomness audit. Monte Carlo $p$-values (5,000 fair histories). All Holm-adjusted $p$-values equal 1.0.}
-\label{tab:audit}
 \end{table}
 
 \paragraph{Results and power.} Nothing approaches significance (Table~\ref{tab:audit}). Mean overlap with the previous draw is 1.01 in E50 (expected 0.98). To interpret the null, we simulated one number drawn with weight $w$ via Gumbel top-$k$ sampling: with 722 draws the single-number test has power 0.11 at $w=1.2$, 0.23 at $w=1.3$ and 0.62 at $w=1.5$; with E52's 72 draws power stays under 0.7 even at $w=3$. These data rule out large bias in 7 of 50 and only gross bias in 7 of 52; smaller defects are guarded against by the operator's certification of its random number generator, not by this audit.
 
 \section{A Pre-registered Prediction Control}
 \label{sec:predict}
-\paragraph{Protocol.} We wrote the protocol before running it (\texttt{reports/preregistration\_v2.md}). For each target draw after a burn-in of 50 (E50) or 20 (E52) draws, each model sees only earlier draws of the same format and outputs a 7-number pick and inclusion probabilities summing to 7. The primary metric is total matched numbers, whose null distribution, a sum of independent hypergeometric variables, gives an exact one-sided $p$-value; the secondary metric is the Bernoulli log score relative to uniform. Holm correction runs across the nine non-uniform models. There are 724 test draws (672 + 52), with $49/50$ or $49/52$ expected matches per draw.
+\paragraph{Protocol.} We wrote the protocol before running it (file \path{reports/preregistration_v2.md} in the Supplementary Material). For each target draw after a burn-in of 50 (E50) or 20 (E52) draws, each model sees only earlier draws of the same format and outputs a 7-number pick and inclusion probabilities summing to 7. The primary metric is total matched numbers, whose null distribution, a sum of independent hypergeometric variables, gives an exact one-sided $p$-value; the secondary metric is the Bernoulli log score relative to uniform. Holm correction runs across the nine non-uniform models. There are 724 test draws (672 + 52), with $49/50$ or $49/52$ expected matches per draw.
 
 \paragraph{Models.} \emph{uniform}: a seeded random pick. \emph{hot20}, \emph{cold20}: most and least frequent numbers in the last 20 draws. \emph{overdue}: longest gap since last drawn. \emph{dirichlet\_eb}: posterior means under a Dirichlet prior with empirical-Bayes concentration. \emph{markov\_lag1}: lag-1 co-occurrence, a transparent stand-in for the sequence dependence an LSTM would try to learn. \emph{logit\_features}: L2 logistic regression on recent frequencies, gaps and last-draw indicators, refit at every step on the last 200 draws. Two models are new. \emph{drift\_bayes} is a discounted Beta--Binomial per number whose discount $\lambda\in\{0.90,\dots,1.0\}$ is chosen at each step by one-step predictive likelihood on the training history; $\lambda=1$ recovers a static model, and smaller $\lambda$ lets it track a slowly moving bias of the kind the drift test looks for. \emph{antipop\_ev} picks the least popular of 20,000 random sets under a popularity score built from the patterns \citet{wang2016} found over-chosen; it targets expected prize share, not hits, so its hit rate must equal chance.
 
 \begin{table}[t]
-\centering\small\setlength{\tabcolsep}{3.5pt}
+\centering
+\caption{Prediction control on 724 held-out draws (expected 0.977 matches per draw, pooled). $p$: exact one-sided test of total matches. $\Delta$LS: mean log-score difference from uniform per draw (negative is worse). All Holm-adjusted $p$-values are at least 0.98.}
+\label{tab:backtest}\small\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lrrrr}
 \toprule
 Model & mean & lift [95\% CI] & $p$ & $\Delta$LS\\
@@ -113,13 +159,37 @@ drift\_bayes & 0.968 & $-$.01 [$-$.07, .05] & .619 & $-$0.18\\
 antipop\_ev & 1.006 & .03 [$-$.03, .09] & .194 & --\\
 \bottomrule
 \end{tabular}
-\caption{Prediction control on 724 held-out draws (expected 0.977 matches per draw, pooled). $p$: exact one-sided test of total matches. $\Delta$LS: mean log-score difference from uniform per draw (negative is worse). All Holm-adjusted $p$-values are at least 0.98.}
-\label{tab:backtest}
 \end{table}
 
 \paragraph{Results.} No model beats chance (Table~\ref{tab:backtest}). Every 95\% interval for the lift includes zero, and every model that commits to non-uniform probabilities scores worse than uniform on the log score, because the patterns it fits are noise. The drift model's tuned discount does not rescue it, and the empirical-Bayes concentration runs to the top of its grid, so the data prefer the uniform model. With 724 test draws the smallest lift detectable with 80\% power at the Holm worst-case level is 0.11 matches per draw, about 11\% above chance. A first run on the 2025--2026 subset alone (155 test draws, seven models) reached the same conclusion.
 
 \paragraph{Tie-break sensitivity.} Frequency models often tie, and ties are broken at random. On the 2025--2026 subset, rerunning with 50 tie-break seeds moved the random strategy's total from 122 to 180 matches (expected 149.9); its luckiest seed gives a naive exact $p\approx0.003$. Every table here uses one fixed seed per model, set before evaluation.
+
+\section{Reproducing Published Prediction Claims}
+\label{sec:repro}
+\paragraph{Selection.} We searched for studies that report positive results for lottery prediction with deep learning and give enough detail to rerun. Peer-reviewed examples are rare. We found four candidates. \citet{ijeais2023} is a journal article, but its text names neither the dataset (``Our dataset, obtained from Kaggle, comprises historical lottery draws'') nor the architecture and reports no metric, so we could not determine what was done and do not reproduce it. Two tutorials by \citet{polanitzer2022,polanitzer2023} are not peer reviewed; we include them because they are widely read and, unlike the journal article, give complete Keras code for a stacked bidirectional LSTM (four layers of 240 units, a window of seven previous draws, mean squared error loss, Adam with learning rate $10^{-4}$, batch size 100). \citet{nkomozake2024} is not a neural network, but it makes the same kind of claim with a compound Dirichlet--multinomial (CDM) model and a betting plan said to generate profit. We reproduce these three.
+
+\paragraph{Data and protocols.} The original data files (Israeli Lotto 6/37 from 1968, Texas Lottery Mega Millions, Vermont Pick 3) could not be downloaded from our computing environment. We therefore generate fair draws of the same games and history lengths, and we also run the BiLSTM code on the 722 real Lotto Max 7-of-50 draws. These runs therefore test the evaluation protocols, not the original datasets: a fair draw is exactly the null hypothesis, so any apparent skill on such data comes from the protocol. The scripts accept the original files unchanged. Each model is run twice. Under the \emph{original protocol}, as in the articles, the scaler and the model are fitted on every draw and then scored on draws that were training targets; we score the article's displayed draws and the last 20\% of the history. Under the \emph{clean protocol}, the scaler and the model are fitted on the first 80\% of draws only, and each later draw is predicted from the seven draws before it. The score is the number of distinct predicted numbers (rounded and clipped to range) that were drawn, tested with the exact hypergeometric null of Section~\ref{sec:predict}; a seeded random pick is scored on the same draws.
+
+\begin{table}[t]
+\centering
+\caption{Reproductions. BiLSTM rows: mean matched main numbers per draw against chance, for the networks of \citet{polanitzer2022} and \citet{polanitzer2023}, labelled by year, and for the same code on Lotto Max. CDM row: jackpot hits with 21 consecutive combinations per draw against chance, for the model of \citet{nkomozake2024}. Original: scored on draws that were also used for fitting (the last 20\% of the history; all draws for the CDM). Clean: fitted on earlier draws only. Exact one-sided $p$-values.}
+\label{tab:repro}
+\small\setlength{\tabcolsep}{3pt}
+\input{repro_table}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:repro} gives the main comparison. Under each article's own protocol the BiLSTM looks skilful; under the clean protocol it matches chance.
+
+\emph{Israeli Lotto} \citep{polanitzer2022}. The article reports ``3 number sout [sic] of 6 numbers, not bad at all!!!'' for the draw of 24 May 2022, predicted from the seven draws before it. Its data have 4,047 records and its training arrays 4,040 windows, so the target of the last training window is the last record; the article takes ``the results of the last 8 Israeli general lottery games'' and predicts the last of them from the other seven. The predicted draw was therefore a training target. We infer this from the shapes the article prints; its code does not hold out any draw. In our reproduction (300 epochs) the displayed draw matched 2 numbers in total against 0.81 expected by chance; over the last 20\% of the history the network averaged 2.84 matches per draw against 0.94 expected ($p<10^{-300}$) when those draws were training targets, and 0.93 against 0.95 ($p=0.689$) under the clean protocol. Its categorical ``accuracy'' was 87\% in-sample and 16\% on held-out draws, and its final training loss 0.035.
+
+\emph{Mega Millions} \citep{polanitzer2023}. The training labels are built by \texttt{for i in range(0, train\_rows-window\_length)} over the full data set, and the nine draws shown as predictions are the last nine rows, so all nine were training targets. The reported ``accuracy reaching 95.5\%'' is Keras's categorical accuracy, which a vector-valued regression receives when \texttt{metrics=['accuracy']} is combined with a mean squared error loss: it records whether the position of the largest predicted value matches the position of the largest true value. On standardized columns its chance level is about one in six, and it rises toward one only when the network memorizes its training targets; the reported training loss of 0.0054 on standardized data, against an irreducible loss near 1 for fair draws, points the same way. In our reproduction (600 epochs) the nine displayed draws matched 24 numbers in total against 3.07 expected by chance; over the last 20\% of the history the network averaged 2.85 matches per draw against 0.35 expected ($p<10^{-300}$) when those draws were training targets, and 0.28 against 0.35 ($p=0.996$) under the clean protocol. Its categorical ``accuracy'' was 95\% in-sample and 22\% on held-out draws, and its final training loss 0.010. We trained for 600 of the article's 2,400 epochs to keep the run within our compute budget; longer training would fit the training targets more closely and leave the held-out result unchanged. The in-sample ``accuracy'' is close to the article's 95.5\%, and the held-out one is close to the chance level of one in six.
+
+\emph{Lotto Max.} Run on real data with the same code, the network matched 3 of the 7 numbers in the last displayed draw (naive $p=0.048$), the same kind of anecdote the articles report. Over the last 20\% of the history it averaged 1.57 matches per draw against 0.95 expected ($p=2\times10^{-16}$) when those draws were training targets, and 0.94 against 0.95 ($p=0.556$) when they were not. Its categorical ``accuracy'' was 53\% in-sample and 14\% on held-out draws, where chance is 1/7.
+
+\emph{Pick 3 with the CDM} \citep{nkomozake2024}. With the paper's method-of-moments estimate $\hat\alpha_j=n_j/n$, the predictive mean $M(\hat\alpha_j+n_j)/\sum_k(\hat\alpha_k+n_k)$ is proportional to $n_j$, so the model predicts the historically most frequent digits. The paper's code ``compares the numbers predicted by the (CDM) model (27) for each historical draw [\ldots] with the actual winning numbers for that draw'', with parameters estimated from the same history, and reports 10 jackpot hits in 5,844 draws. Whether these used one predicted combination per draw or the 21 consecutive combinations a player may buy we could not determine. With one combination, chance gives 5.8 hits and $P(\ge 10)=0.074$; with 21, chance gives 122.7 hits. In our reproduction the frequency predictor scores at chance in and out of sample (Table~\ref{tab:repro}). The profit claim, ``In total we spent \$2400 on tickets and won a total of \$6000 and made a profit of \$3600'', describes the case in which a win arrives in the plan's last stage. A \$1 straight ticket pays \$500 with probability 1/1000, so every ticket returns 50 cents per dollar on average, and any staking plan built from such tickets loses half its total stake in expectation, whatever the stopping rule.
+
+\paragraph{What the reproductions show.} We found no error in the networks themselves; each failure is in the evaluation: draws scored after being used for training, a metric that measures the shape of the data, and an in-sample count presented as a forecast. These are the errors of Section~\ref{sec:errors} and of \citet{kapoor2023}, found in practice.
 
 \section{How Evaluation Errors Manufacture Skill}
 \label{sec:errors}
@@ -139,27 +209,33 @@ registered before the draw of Tuesday 22 December 2026 and to be scored afterwar
 
 \section{Limitations}
 \label{sec:limits}
-The audit's power is limited for small biases, especially in the 72-draw E52 format. The history comes from aggregators and user-supplied tables reconciled against one archive, not from an official bulk export; four numbers remain disputed between sources. Our tests are global and can miss narrow, structured defects. We did not audit prize claims: a Rosenthal-style analysis \citep{rosenthal2013,rosenthal2007ns} needs counts of major prizes claimed by retailers and their staff, which none of the five operators publishes; past analyses relied on a freedom-of-information request or regulator-supplied data. The regional-jackpot question needs winning-ticket locations and regional sales that we could not obtain. One forecast for one draw says nothing about skill; it is a registration exercise.
+The audit's power is limited for small biases, especially in the 72-draw E52 format. The history comes from aggregators and privately compiled tables reconciled against one archive, not from an official bulk export; four numbers remain disputed between sources. Our tests are global and can miss narrow, structured defects. We did not audit prize claims: a Rosenthal-style analysis \citep{rosenthal2013,rosenthal2007ns} needs counts of major prizes claimed by retailers and their staff, which none of the five operators publishes; past analyses relied on a freedom-of-information request or regulator-supplied data. The regional-jackpot question needs winning-ticket locations and regional sales that we could not obtain. One forecast for one draw says nothing about skill; it is a registration exercise.
 
-\section*{Ethics Statement}
-This is a statistics study. It gives no guidance on buying lottery tickets, and its results support the opposite of any claim that lottery numbers can be predicted. Lotto Max returns about 48 cents per dollar on average. Anyone concerned about their gambling can contact a provincial support service.
+\section{Discussion}
+\label{sec:discussion}
+Every apparent success we examined came from the evaluation, not from the draws. The published claims we reproduced scored the draws they had trained on, used a metric that rewards the shape of the data rather than the numbers, or reported a profit that no staking plan can produce from tickets returning 50 cents per dollar. The checks that remove these effects are short: a strictly time-ordered split with all preprocessing fitted on the training part only, a random baseline scored on the same draws, an exact test, a correction for every model and seed tried, and a power statement. Reviewers can ask for these five items in any forecasting paper; a lottery is simply the case where their absence is easiest to see.
 
-\section*{Acknowledgments}
-Analysis code, data collection and drafting were assisted by Claude, an AI model by Anthropic; all numbers are reproducible from the released code and data.
+\section*{Disclosure Statement}
+The authors report no conflicts of interest and no relationship with any lottery operator. A generative AI model (Claude, Anthropic) assisted with code, data collection and drafting; the authors checked every result, and every number is reproducible from the released code and data.
 
+\section*{Data Availability Statement}
+All draw histories, source files, provenance notes (including the disputed draws), analysis code, reproduction scripts and their outputs are in the supplementary repository. Lotto Max results are public; the original data of the reproduced studies could not be downloaded from our environment, so those reproductions use synthetic fair draws of the same games and sizes, and the scripts accept the original files unchanged.
+
+\if0\blind{
+\section*{Supplementary Material}
+{\sloppy\begin{description}
+\item[Repository:] code, data and results for every table, three self-contained notebooks, the pre-registration, and a log of the review rounds (GitHub repository \path{zeyongj/lotto-max-statistics-study}, available from the author).
+\item[Reproductions:] the BiLSTM and CDM scripts are in \path{code/reproductions}; their outputs, as JSON, are in \path{results/reproductions}.
+\end{description}}
+}\fi
+\if1\blind{
+\section*{Supplementary Material}
+{\sloppy\begin{description}
+\item[Repository:] code, data and results for every table, three self-contained notebooks, the pre-registration, and a log of the review rounds (anonymized archive uploaded with the submission).
+\end{description}}
+}\fi
+
+\bibliographystyle{agsm}
 \bibliography{refs}
-
-\appendix
-\section{Self-review from Four Perspectives}
-\label{app:review}
-We critiqued the design from the standpoint of four researchers whose work shaped it, in three rounds; \texttt{reports/review\_rounds.md} logs every objection and change. These are our own readings of their published standards, not their opinions.
-
-\paragraph{Rosenthal: where the real anomaly is.} The Ontario scandal lay in who claimed prizes, and its conclusion was stress-tested against generous assumptions. \emph{Response:} claims are scoped to the draws; power is reported; Section~\ref{sec:ontario} applies the same discipline to the regional-jackpot claim and stops where the data stop.
-
-\paragraph{Genest and Lockhart: the right null.} Naive chi-square tables are wrong without replacement, and joint structure matters. \emph{Response:} Monte Carlo nulls under the exact sampling scheme; pairs and triples; an exact family-wise test across numbers; Holm within each format.
-
-\paragraph{Suetens and Tyran: behaviour is the lever.} With random draws, only avoiding shared prizes is rational. \emph{Response:} the registered picks do only this, with the caveat that the popularity model is unvalidated in Canada.
-
-\paragraph{Birk: the SmileyNet checklist.} Same test set, sensible baselines, exact statistics, multiplicity, no over-claiming, reproducibility. \emph{Response:} a pre-registered protocol; all nine models reported; a fixed seeding bug (seeds derived from Python's randomized hash); tie-break sensitivity; and the error demonstrations of Section~\ref{sec:errors}.
 
 \end{document}

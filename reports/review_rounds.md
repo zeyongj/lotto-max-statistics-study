@@ -38,3 +38,13 @@ Imagined reviewers (our reading of their published standards, not their opinions
 | Leo | April 2026 rule change. | Paper §3: price, lines, prize fund (48% both formats), tiers, recomputed odds (match official figures); format treated as a structural break; all models within-format. |
 | Leo | "Most jackpots go to Ontario". | Paper §8: true in raw counts (Ontario is 39.1% of population); 2024's 11/≥15 gives naive p ≈ 0.008 but ≈ 0.10 after correcting for picking the record year; the proper sales-share test is impossible with public data. |
 | Birk | Power of the null. | Power on 722 draws: 0.62 for one number at 1.5× weight, 0.23 at 1.3×. Minimum detectable backtest lift 0.11 matches/draw. |
+
+## Round 4 (reproductions, journal format, title)
+| Source | Objection | Change |
+| --- | --- | --- |
+| Coordinator (as a referee) | The paper reads as a strong course paper; the step up is a methodological critique of published prediction claims. | Searched for deep-learning lottery prediction studies with positive claims and enough detail to rerun; found 4. Reproduced 3 (Polanitzer 2022, 2023; Nkomozake 2024) under the original and a clean protocol; 1 (Alghoul & Abu-Naser 2023) cannot be reproduced from its text. New paper §7 and `reports/reproductions.md`. |
+| Birk | Claim a flaw only where the paper shows it. | Each flaw is quoted from the study's text or code; leakage in Polanitzer (2022) is inferred from the article's own array shapes and labelled as an inference; the CDM's one-vs-21-combination scoring is reported as "could not determine". |
+| Genest/Lockhart | Synthetic data are not the original data. | Original files could not be downloaded from our environment; synthetic draws are exact fair draws of the same game and size, i.e. the null itself, and the same code was also run on 722 real Lotto Max draws. Scripts accept the original files unchanged. |
+| Birk | Faithfulness of the reproduction. | Architecture, optimizer, loss, metric, batch and window copied from the articles; unreported widths taken from the 2023 article. Mega Millions trained 600 of the article's 2,400 epochs (compute); stated in the paper. |
+| Leo | Target a statistics journal. | Rewritten for *The American Statistician* in the ASA LaTeX template: 200-word abstract, 6 keywords not in the title, blinding switch, disclosure and data-availability statements, supplementary-material list, agsm author-year references, ≤ 25 pages. ACL version archived in `archive/acl-format/`. |
+| Leo | Title too long. | "Auditing Lotto Max: Fair Draws and Manufactured Predictive Skill"; alternatives: "Can Lotto Max Be Predicted? A Reproducible Audit", "How Evaluation Errors Fake Skill in Lottery Prediction". |

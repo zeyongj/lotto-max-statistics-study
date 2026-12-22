@@ -10,6 +10,7 @@
 - **Evaluation errors:** leakage, best-of-many selection and seed re-rolling each manufacture "significant" skill on fair data.
 - **"Most jackpots go to Ontario":** true in raw counts, expected from Ontario's 39.1% population share; not testable against sales share with public data.
 - **April 2026 change:** $6 for 4 lines of 7/52; 48% of sales to prizes in both formats; odds recomputed (Table 1 of the paper).
+- **Reproductions of published prediction claims:** three claims (two BiLSTM tutorials with full code, one arXiv CDM model) each look skilful under their own protocol, where the evaluated draws were training targets, and match chance under a time-ordered split. The same BiLSTM code on real Lotto Max: 1.57 vs 0.95 matches/draw in-sample (p ≈ 2×10⁻¹⁶), 0.94 vs 0.95 held out (p = 0.56). A reported 95.5% "accuracy" is Keras categorical accuracy on training data (we get 95% in-sample, 22% held out). One journal article could not be reproduced from its text. See `reports/reproductions.md`.
 - **Insider-claim audit (Rosenthal style):** not possible for any of the five operators; no public retailer prize-claim data.
 - **Registered sets for 2026-12-22:** A = 32 38 40 43 47 49 52; B = 25 35 37 40 42 46 48 (least-popular sets; no predictive edge; 1 in 133,784,560 per line for 7/7).
 
@@ -17,15 +18,20 @@
 - **公平性审计：** 两种格式各 9 项检验，全部无异常。
 - **预测对照（预注册）：** 9 个模型（含贝叶斯漂移模型、反热门选号）在 724 期样本外开奖上都没有胜过随机。
 - **评估错误：** 数据泄漏、挑最优、换随机种子都能制造“显著”的假预测力。
+- **复现已发表的预测说法：** 三篇（两篇带完整代码的 LSTM 教程、一篇 arXiv 论文）按原文的评估方法都显得“很准”，但被评估的开奖其实就在训练数据里；严格按时间拆分后全部等于随机。
 - **“大奖多在安省”：** 按次数确实最多，但安省人口占全国 39.1%，本就应该最多；按销售占比检验所需数据不公开。
 - **12 月 22 日登记的两组号码：** 只为避开热门组合，没有预测优势。
 
 ## Layout / 目录
 | Path | Contents |
 | --- | --- |
-| `paper/main.pdf` | Full paper, ACL format (compiled) |
-| `paper/` | LaTeX source: `main.tex`, `previous_work_body.tex`, `refs.bib` and the official ACL style files `acl.sty`, `acl_natbib.bst`; self-contained, so it compiles on Overleaf as uploaded |
-| `review/previous_work.pdf`, `review/previous_work.tex` | Previous Work review, ACL format (English); its body is `paper/previous_work_body.tex` |
+| `paper/main.pdf` | Paper for *The American Statistician*, double-anonymous submission version (ASA template) |
+| `paper/main_author.pdf` | Same paper with the author's name |
+| `paper/` | LaTeX source: `main.tex`, `previous_work_body.tex`, `refs.bib`; self-contained, compiles on Overleaf as uploaded (pdfLaTeX) |
+| `archive/acl-format/` | Earlier ACL-format paper and review, kept for reference |
+| `code/reproductions/`, `results/reproductions/` | Reproductions of published lottery-prediction claims, original and clean protocols |
+| `reports/reproductions.md` | Per-paper reproduction notes with quoted passages |
+| `review/previous_work.pdf`, `review/previous_work.tex` | Previous Work review, same ASA style (English); its body is `paper/previous_work_body.tex` |
 | `review/previous_work_zh.md` | 中文翻译 |
 | `reports/mentor_review.md` | Self-review from four researchers' perspectives (EN/中文) |
 | `reports/review_rounds.md` | Review rounds: each objection and what changed |
@@ -64,6 +70,8 @@ python3 code/leakage_demo.py data/lotto_max_draws_raw.csv results/leakage_demo.j
 ```
 All runs are seeded.
 
-Paper / 论文: `cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main` (TeX Live 2023 builds it with no errors or overfull boxes). On Overleaf, upload the whole `paper/` folder and compile `main.tex` with pdfLaTeX. The standalone review: `cd review && TEXINPUTS=../paper//: BSTINPUTS=../paper: pdflatex previous_work` (then bibtex and pdflatex twice).
+Paper / 论文: `cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main` (TeX Live 2023 builds it with no errors or overfull boxes). On Overleaf, upload the whole `paper/` folder and compile `main.tex` with pdfLaTeX. `main.tex` is set to the double-anonymous version (`\newcommand{\blind}{1}`); set it to `0` for the version with the author's name. The standalone review: `cd review && TEXINPUTS=../paper//: BIBINPUTS=../paper: pdflatex previous_work` (then bibtex and pdflatex twice, same variables).
+
+Reproductions / 复现: `pip install tensorflow-cpu scikit-learn scipy`, then `python3 code/reproductions/bilstm_repro.py israel synthetic 300 20260 out.json` (also `megamillions`, or `lottomax data/<csv>`), and `python3 code/reproductions/cdm_repro.py out.json`.
 
 Analysis and drafting assisted by Claude (Anthropic).

@@ -1,0 +1,41 @@
+{
+ "game": "megamillions",
+ "data": "synthetic",
+ "epochs": 600,
+ "seed": 20261,
+ "draws": 1896,
+ "original_train_seconds": 2864,
+ "original_final_loss": 0.009568325243890285,
+ "original_final_keras_accuracy": 0.9195341467857361,
+ "original_last_shown": {
+  "n": 9,
+  "hits": 24,
+  "expected": 3.07,
+  "p": 3.082395721793815e-19,
+  "mean_hits": 2.6666666666666665
+ },
+ "original_last20pct_in_sample": {
+  "n": 378,
+  "hits": 1076,
+  "expected": 131.64,
+  "p": 0.0,
+  "mean_hits": 2.8465608465608465
+ },
+ "original_keras_accuracy_all": 0.9475913181577554,
+ "clean_test": {
+  "n": 380,
+  "hits": 107,
+  "expected": 134.57,
+  "p": 0.9960956248704506,
+  "mean_hits": 0.28157894736842104,
+  "mean_distinct": 4.957894736842105
+ },
+ "clean_test_keras_accuracy": 0.21578947368421053,
+ "trivial_accuracy_last_main_is_max": 0.16842105263157894,
+ "random_baseline_test": {
+  "n": 380,
+  "hits": 131,
+  "expected": 135.71,
+  "p": 0.6806755030921225
+ }
+}

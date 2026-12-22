@@ -1,0 +1,34 @@
+{
+ "in_sample_1": {
+  "hits": 2,
+  "expected": 5.844,
+  "p_one_sided": 0.9802123488898685
+ },
+ "in_sample_21": {
+  "hits": 135,
+  "expected": 122.724,
+  "p_one_sided": 0.1417445406891942
+ },
+ "out_of_sample_1": {
+  "hits": 2,
+  "expected": 5.844,
+  "p_one_sided": 0.9802123488898685
+ },
+ "out_of_sample_21": {
+  "hits": 108,
+  "expected": 122.724,
+  "p_one_sided": 0.9197895484609817
+ },
+ "paper_table4_if_1_combo_per_draw": {
+  "hits": 10,
+  "expected": 5.844,
+  "p_one_sided": 0.07360374311122389
+ },
+ "paper_table4_if_21_combos_per_draw": {
+  "hits": 10,
+  "expected": 122.7,
+  "p_lower": 1.1949092530784578e-39
+ },
+ "ev_per_dollar": 0.5,
+ "ev_note": "Every ticket returns $0.50 per $1 in expectation; any staking or doubling plan is a sum of such tickets, so its expected loss is 50% of total spend (optional stopping)."
+}
