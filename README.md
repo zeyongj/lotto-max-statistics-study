@@ -23,8 +23,9 @@
 ## Layout / 目录
 | Path | Contents |
 | --- | --- |
-| `paper/main.tex`, `paper/refs.bib` | Full paper, ACL format (needs official `acl.sty`, see header of `main.tex`) |
-| `review/previous_work.tex`, `review/previous_work_body.tex` | Previous Work review, ACL format (English) |
+| `paper/main.pdf` | Full paper, ACL format (compiled) |
+| `paper/` | LaTeX source: `main.tex`, `previous_work_body.tex`, `refs.bib` and the official ACL style files `acl.sty`, `acl_natbib.bst`; self-contained, so it compiles on Overleaf as uploaded |
+| `review/previous_work.pdf`, `review/previous_work.tex` | Previous Work review, ACL format (English); its body is `paper/previous_work_body.tex` |
 | `review/previous_work_zh.md` | 中文翻译 |
 | `reports/mentor_review.md` | Self-review from four researchers' perspectives (EN/中文) |
 | `reports/review_rounds.md` | Review rounds: each objection and what changed |
@@ -61,6 +62,8 @@ python3 code/lottomax.py data/lotto_max_draws_raw.csv results   # first run, 202
 python3 code/power.py
 python3 code/leakage_demo.py data/lotto_max_draws_raw.csv results/leakage_demo.json
 ```
-All runs are seeded. The PDF was not built here (no LaTeX toolchain); compile `paper/main.tex` with the ACL template on Overleaf or locally.
+All runs are seeded.
+
+Paper / 论文: `cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main` (TeX Live 2023 builds it with no errors or overfull boxes). On Overleaf, upload the whole `paper/` folder and compile `main.tex` with pdfLaTeX. The standalone review: `cd review && TEXINPUTS=../paper//: BSTINPUTS=../paper: pdflatex previous_work` (then bibtex and pdflatex twice).
 
 Analysis and drafting assisted by Claude (Anthropic).

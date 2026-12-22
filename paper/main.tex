@@ -1,6 +1,6 @@
-% ACL-format paper. Compile with the official ACL style files: put acl.sty and acl_natbib.bst
-% (https://github.com/acl-org/acl-style-files, or the ACL Overleaf template) next to this file, then
-%   pdflatex main && bibtex main && pdflatex main && pdflatex main
+% ACL-format paper. This folder is self-contained: acl.sty and acl_natbib.bst (official ACL style
+% files, acl-org/acl-style-files) are included. On Overleaf, upload the whole paper/ folder and compile
+% main.tex with pdfLaTeX. Locally: pdflatex main && bibtex main && pdflatex main && pdflatex main
 \documentclass[11pt]{article}
 \usepackage[final]{acl}
 \usepackage{times}
@@ -11,7 +11,7 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 
-\title{Auditing Lotto Max, 2019--2026: Randomness Tests Across a Format Change,\\
+\title{Auditing Lotto Max, 2019--2026: Randomness Tests Across a Format Change,
 a Pre-registered Prediction Control, and How Evaluation Errors Manufacture ``Skill''}
 
 \author{Zeyong Jin \\ Vancouver, BC \\ \small Statistics study only. Nothing here is guidance on buying lottery tickets.}
@@ -26,7 +26,7 @@ We audit all 794 draws of Canada's national Lotto Max game from the start of twi
 \section{Introduction}
 Lotto Max is one national game, administered by the Interprovincial Lottery Corporation (ILC) and sold by five regional operators across all provinces and territories \citep{wiki_ilc}. It is drawn by the ILC's random number generator every Tuesday and Friday \citep{olg2026}, so a single draw audit covers the whole country. Claims that machine learning can ``predict'' such draws circulate widely; for a fair draw they are false by construction. The scientifically interesting questions are different: (i) do the published draws look fair under tests with known power, (ii) can a pre-registered forecasting experiment be distinguished from chance, (iii) which evaluation mistakes create the impression of skill, and (iv) what can public data say about where prizes go?
 
-\input{../review/previous_work_body}
+\input{previous_work_body}
 
 \section{The Game and Its April 2026 Change}
 \label{sec:game}
@@ -65,7 +65,7 @@ Reconciliation mattered. A second user-supplied table for 2019--2023 disagreed w
 \paragraph{Tests.} Following our pre-registration, for each format we compute nine statistics: (1) Pearson $X^2$ on single-number counts, also with the \citet{genest2002} scaling $(N-1)X^2/(N-k)\sim\chi^2_{N-1}$; (2--3) $X^2$ on all pair and triple counts ($c=2,3$); (4) the order-statistic $Q$ of \citet{coronel2008}; (5) serial overlap with each of the previous ten draws; (6) Wald--Wolfowitz runs per number; (7) the mean draw sum; (8) the largest standardized single-number deviation, an exact family-wise test across numbers; and (9) a new drift statistic: each number's counts across eight consecutive blocks of the era, compared with its own era mean, which targets the slowly varying bias a worn ball set or a faulty machine would produce. All $p$-values are Monte Carlo from 5,000 fair histories of the same length, with Holm correction within each format. Bonus balls are tested separately.
 
 \begin{table}[t]
-\centering\small
+\centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
 \toprule
 & \multicolumn{2}{c}{E50 ($T{=}722$)} & \multicolumn{2}{c}{E52 ($T{=}72$)}\\
@@ -97,7 +97,7 @@ Bonus $X^2$ (asympt.) & 48.1 & .510 & 53.7 & .373\\
 \paragraph{Models.} \emph{uniform}: a seeded random pick. \emph{hot20}, \emph{cold20}: most and least frequent numbers in the last 20 draws. \emph{overdue}: longest gap since last drawn. \emph{dirichlet\_eb}: posterior means under a Dirichlet prior with empirical-Bayes concentration. \emph{markov\_lag1}: lag-1 co-occurrence, a transparent stand-in for the sequence dependence an LSTM would try to learn. \emph{logit\_features}: L2 logistic regression on recent frequencies, gaps and last-draw indicators, refit at every step on the last 200 draws. Two models are new. \emph{drift\_bayes} is a discounted Beta--Binomial per number whose discount $\lambda\in\{0.90,\dots,1.0\}$ is chosen at each step by one-step predictive likelihood on the training history; $\lambda=1$ recovers a static model, and smaller $\lambda$ lets it track a slowly moving bias of the kind the drift test looks for. \emph{antipop\_ev} picks the least popular of 20,000 random sets under a popularity score built from the patterns \citet{wang2016} found over-chosen; it targets expected prize share, not hits, so its hit rate must equal chance.
 
 \begin{table}[t]
-\centering\small
+\centering\small\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lrrrr}
 \toprule
 Model & mean & lift [95\% CI] & $p$ & $\Delta$LS\\

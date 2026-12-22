@@ -1,3 +1,4 @@
+% Build from this folder: TEXINPUTS=../paper//: BSTINPUTS=../paper: pdflatex previous_work && bibtex previous_work && pdflatex previous_work && pdflatex previous_work
 % Previous Work section (ACL format). Compile with the official ACL style files
 % (acl.sty from https://github.com/acl-org/acl-style-files, or the ACL Overleaf template).
 \documentclass[11pt]{article}
@@ -11,6 +12,6 @@
 \author{Statistics study only. No guidance on buying lottery tickets.}
 \begin{document}
 \maketitle
-\input{previous_work_body}
+\input{../paper/previous_work_body}
 \bibliography{../paper/refs}
 \end{document}
