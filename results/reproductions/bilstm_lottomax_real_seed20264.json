@@ -1,0 +1,41 @@
+{
+ "game": "lottomax",
+ "data": "/mnt/project-files/lotto-max-research/data/lotto_max_7of50_7of52_2019-05-14_2026-12-18.csv",
+ "epochs": 300,
+ "seed": 20264,
+ "draws": 722,
+ "original_train_seconds": 679,
+ "original_final_loss": 0.31694257259368896,
+ "original_final_keras_accuracy": 0.4825174808502197,
+ "original_last_shown": {
+  "n": 1,
+  "hits": 2,
+  "expected": 0.98,
+  "p": 0.2501402421198906,
+  "mean_hits": 2.0
+ },
+ "original_last20pct_in_sample": {
+  "n": 143,
+  "hits": 202,
+  "expected": 138.46,
+  "p": 1.9012300866095826e-09,
+  "mean_hits": 1.4125874125874125
+ },
+ "original_keras_accuracy_all": 0.5076923076923077,
+ "clean_test": {
+  "n": 145,
+  "hits": 121,
+  "expected": 138.32,
+  "p": 0.9608408637515681,
+  "mean_hits": 0.8344827586206897,
+  "mean_distinct": 6.813793103448276
+ },
+ "clean_test_keras_accuracy": 0.16551724137931034,
+ "trivial_accuracy_last_main_is_max": 0.1103448275862069,
+ "random_baseline_test": {
+  "n": 145,
+  "hits": 138,
+  "expected": 142.1,
+  "p": 0.6690098549838628
+ }
+}

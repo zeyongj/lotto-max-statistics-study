@@ -25,6 +25,11 @@ for f, label, data in (("bilstm_israel_synthetic.json", "BiLSTM (2022)", "6/37, 
         clean="%.2f vs %.2f" % (c["hits"] / c["n"], c["expected"] / c["n"]), clean_p=fp(c["p"]),
         acc="%.0f\\%% / %.0f\\%%" % (100 * r["original_keras_accuracy_all"], 100 * r["clean_test_keras_accuracy"]),
         loss="%.3f" % r["original_final_loss"]))
+k = j("keras_dlt_synthetic.json")
+if k:
+    i, o = k["in_sample"], k["rolling"]; e = k["expected_per_draw"]
+    rows.append(dict(model="Keras (2022)", data="Super Lotto, synth.", epochs=200, orig="%.2f vs %.2f" % (i["mean"], e), orig_p=fp(i["p"]),
+        clean="%.2f vs %.2f" % (o["mean"], e), clean_p=fp(o["p"]), acc="--", loss="--"))
 c = j("cdm_pick3_synthetic.json")
 tex = ["\\begin{tabular}{llrrrr}", "\\toprule",
        "Model & Data & Original & $p$ & Clean & $p$\\\\", "\\midrule"]

@@ -10,7 +10,7 @@
 - **Evaluation errors:** leakage, best-of-many selection and seed re-rolling each manufacture "significant" skill on fair data.
 - **"Most jackpots go to Ontario":** true in raw counts, expected from Ontario's 39.1% population share; not testable against sales share with public data.
 - **April 2026 change:** $6 for 4 lines of 7/52; 48% of sales to prizes in both formats; odds recomputed (Table 1 of the paper).
-- **Reproductions of published prediction claims:** three claims (two BiLSTM tutorials with full code, one arXiv CDM model) each look skilful under their own protocol, where the evaluated draws were training targets, and match chance under a time-ordered split. The same BiLSTM code on real Lotto Max: 1.57 vs 0.95 matches/draw in-sample (p ≈ 2×10⁻¹⁶), 0.94 vs 0.95 held out (p = 0.56). A reported 95.5% "accuracy" is Keras categorical accuracy on training data (we get 95% in-sample, 22% held out). One journal article could not be reproduced from its text. See `reports/reproductions.md`.
+- **Reproductions of published prediction claims:** four claims (one peer-reviewed Chinese journal article, two BiLSTM tutorials with full code, one arXiv CDM model) each look skilful under their own protocol, where the evaluated draws were training targets, and match chance under a time-ordered split. The same BiLSTM code on real Lotto Max: 1.57 vs 0.95 matches/draw in-sample (p ≈ 2×10⁻¹⁶), 0.94 vs 0.95 held out (p = 0.56). A reported 95.5% "accuracy" is Keras categorical accuracy on training data (we get 95% in-sample, 22% held out). One journal article could not be reproduced from its text. See `reports/reproductions.md`.
 - **Insider-claim audit (Rosenthal style):** not possible for any of the five operators; no public retailer prize-claim data.
 - **Registered sets for 2026-12-22:** A = 32 38 40 43 47 49 52; B = 25 35 37 40 42 46 48 (least-popular sets; no predictive edge; 1 in 133,784,560 per line for 7/7).
 
@@ -18,7 +18,7 @@
 - **公平性审计：** 两种格式各 9 项检验，全部无异常。
 - **预测对照（预注册）：** 9 个模型（含贝叶斯漂移模型、反热门选号）在 724 期样本外开奖上都没有胜过随机。
 - **评估错误：** 数据泄漏、挑最优、换随机种子都能制造“显著”的假预测力。
-- **复现已发表的预测说法：** 三篇（两篇带完整代码的 LSTM 教程、一篇 arXiv 论文）按原文的评估方法都显得“很准”，但被评估的开奖其实就在训练数据里；严格按时间拆分后全部等于随机。
+- **复现已发表的预测说法：** 四篇（一篇中文期刊论文、两篇带完整代码的 LSTM 教程、一篇 arXiv 论文）按原文的评估方法都显得“很准”，但被评估的开奖其实就在训练数据里；严格按时间拆分后全部等于随机。
 - **“大奖多在安省”：** 按次数确实最多，但安省人口占全国 39.1%，本就应该最多；按销售占比检验所需数据不公开。
 - **12 月 22 日登记的两组号码：** 只为避开热门组合，没有预测优势。
 
@@ -39,6 +39,8 @@
 | `code/lottomax.py` | Audit, backtest, picks → `results/results.json` |
 | `code/power.py`, `code/power_v2.py` | Power simulations → `results/power.txt`, `results/v2/power.txt` |
 | `code/build_notebooks.py` | Rebuilds the three notebooks |
+| `code/make_figures.py`, `code/power_curve.py` | Figures 1–2 (`paper/fig_*.pdf`) |
+| `code/leakage_demo_v2.py`, `code/tiebreak_v2.py` | Evaluation-error demos on the full history → `results/v2/` |
 | `code/leakage_demo.py` | Leakage and selection-bias demo → `results/leakage_demo.json` |
 | `data/lotto_max_7of50_7of52_2019-05-14_2026-12-18.csv` | Reconciled full history (main analysis) |
 | `data/` | Raw source files and `SOURCES.md` (provenance, retrieval dates, cross-checks, disputed rows) |

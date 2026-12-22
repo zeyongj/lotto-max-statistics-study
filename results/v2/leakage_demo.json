@@ -1,0 +1,54 @@
+{
+ "E50": {
+  "n": 672,
+  "expected": 0.98,
+  "honest": {
+   "mean": 0.967,
+   "p": 0.656530970540742
+  },
+  "leaky_window": {
+   "mean": 1.888,
+   "p": 8.815883551932154e-141
+  },
+  "leaky_full": {
+   "mean": 1.106,
+   "p": 0.0001015593226953799
+  }
+ },
+ "E52": {
+  "n": 52,
+  "expected": 0.942,
+  "honest": {
+   "mean": 0.846,
+   "p": 0.8150144155790757
+  },
+  "leaky_window": {
+   "mean": 1.923,
+   "p": 1.983246752702056e-14
+  },
+  "leaky_full": {
+   "mean": 1.442,
+   "p": 3.5948236251434914e-05
+  }
+ },
+ "selection_best_of_M": {
+  "1": {
+   "mean_matches_per_draw": 0.98,
+   "naive_p": 0.46502160922132435
+  },
+  "10": {
+   "mean_matches_per_draw": 1.024,
+   "naive_p": 0.07162664456680666
+  },
+  "100": {
+   "mean_matches_per_draw": 1.054,
+   "naive_p": 0.009159132407351962
+  },
+  "1000": {
+   "mean_matches_per_draw": 1.089,
+   "naive_p": 0.0002704473186153925
+  }
+ },
+ "expected_pooled": 0.977,
+ "n_pooled": 724
+}

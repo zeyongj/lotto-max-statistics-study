@@ -58,3 +58,14 @@ Imagined reviewers (our reading of their published standards, not their opinions
 | Mega Millions held-out matches below chance (0.28 vs 0.35) not discussed | Added: lower-tail p ≈ 0.006, single run, cannot be anti-skill because draws are independent. |
 | Table 3 caption did not define "lift" or the missing ΔLS for antipop_ev | Defined. |
 | Missing space before "Birk (2024)"; reference title casing (Ontario, Interprovincial); Rosenthal 2007 printed "Technical report" twice; OLG citation order | Fixed. |
+
+## Round 6 (Leo's picks from the round-5 list)
+| Item | Change |
+| --- | --- |
+| Peer-reviewed reproduction target | Searched English, Chinese and Korean sources; found one peer-reviewed deep-learning paper with a positive claim: Gao (2022), *Microcomputer Applications* 38(3), Keras network for Super Lotto. Full text unreachable; reproduced as closely as the abstract allows, in-sample vs rolling. Search protocol described in §8. |
+| Figures | Figure 1: power curves for both formats (`code/power_curve.py`). Figure 2: reproductions, matches relative to chance under both protocols (`code/make_figures.py`). |
+| One dataset throughout | Evaluation-error demo (§7) and seed re-rolling rerun on the 724 pre-registered test draws (`code/leakage_demo_v2.py`, `code/tiebreak_v2.py`). |
+| Seeds | Two more seeds for the BiLSTM on real Lotto Max. |
+| Registered picks | Moved from the paper body to the supplementary-material list. |
+| Ontario | Compressed to one paragraph. |
+| Review | Two paragraphs shortened; Wikipedia replaced by OLG's 2009 launch release. |

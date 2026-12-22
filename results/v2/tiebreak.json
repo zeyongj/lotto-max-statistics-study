@@ -1,0 +1,8 @@
+{
+ "n_test_draws": 724,
+ "expected_total": 707.6,
+ "min_total": 659,
+ "median_total": 709.5,
+ "max_total": 763,
+ "naive_p_of_best_seed": 0.009159132407351962
+}
