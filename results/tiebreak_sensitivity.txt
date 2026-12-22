@@ -1,0 +1,8 @@
+uniform (122, 153.0, 180)
+hot20 (137, 148.0, 161)
+cold20 (136, 150.5, 166)
+overdue (156, 159.0, 164)
+dirichlet_eb (124, 133.0, 142)
+markov_lag1 (152, 152.0, 153)
+logit_features (146, 146.0, 146)
+expected 149.94 over 155 draws

@@ -1,0 +1,10 @@
+{
+  "registered_at_utc": "2026-12-22T01:00:00Z",
+  "draw": "Lotto Max, Tuesday 2026-12-22",
+  "format": "7 of 1-52 plus bonus",
+  "method": "payout-aware selection (least popular sets under a Wang et al. 2016 popularity heuristic); no predictive edge",
+  "set_A": [32, 38, 40, 43, 47, 49, 52],
+  "set_B": [25, 35, 37, 40, 42, 46, 48],
+  "match_probabilities_one_line": {"0": 0.3392, "1": 0.4262, "2": 0.1918, "3": 0.0390, "4": 0.00371, "5": 0.000155, "6": 2.35e-06, "7": 7.47e-09},
+  "result": null
+}

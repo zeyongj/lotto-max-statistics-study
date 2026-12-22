@@ -1,0 +1,21 @@
+{
+ "E50": {
+  "expected": 0.98,
+  "honest_hot_alltime": 0.883,
+  "leaky_hot_fullsample": 1.282,
+  "leaky_hot_window_incl_target": 1.922,
+  "n": 103
+ },
+ "E52": {
+  "expected": 0.942,
+  "honest_hot_alltime": 0.846,
+  "leaky_hot_fullsample": 1.442,
+  "leaky_hot_window_incl_target": 1.923,
+  "n": 52
+ },
+ "best_of_1_random_mean_matches": 0.938,
+ "best_of_10_random_mean_matches": 1.086,
+ "best_of_100_random_mean_matches": 1.136,
+ "best_of_1000_random_mean_matches": 1.195,
+ "expected_mean_matches_pooled": 0.967
+}
