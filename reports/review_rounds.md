@@ -48,3 +48,13 @@ Imagined reviewers (our reading of their published standards, not their opinions
 | Birk | Faithfulness of the reproduction. | Architecture, optimizer, loss, metric, batch and window copied from the articles; unreported widths taken from the 2023 article. Mega Millions trained 600 of the article's 2,400 epochs (compute); stated in the paper. |
 | Leo | Target a statistics journal. | Rewritten for *The American Statistician* in the ASA LaTeX template: 200-word abstract, 6 keywords not in the title, blinding switch, disclosure and data-availability statements, supplementary-material list, agsm author-year references, ≤ 25 pages. ACL version archived in `archive/acl-format/`. |
 | Leo | Title too long. | "Auditing Lotto Max: Fair Draws and Manufactured Predictive Skill"; alternatives: "Can Lotto Max Be Predicted? A Reproducible Audit", "How Evaluation Errors Fake Skill in Lottery Prediction". |
+
+## Round 5 (full read-through as a referee)
+| Issue found | Change |
+| --- | --- |
+| Abstract: an unescaped % cut off the second half of the abstract in the PDF | Fixed; abstract complete (196 words). |
+| Abstract said lifts above 0.11 are "ruled out" (that figure is the 80%-power detectable lift) | Now: every 95% interval excludes lifts above 0.10 matches per draw (Table 3). |
+| Errors demo came after the reproductions that it explains | Sections swapped: §7 shows the errors on fair data, §8 finds them in published work. |
+| Mega Millions held-out matches below chance (0.28 vs 0.35) not discussed | Added: lower-tail p ≈ 0.006, single run, cannot be anti-skill because draws are independent. |
+| Table 3 caption did not define "lift" or the missing ΔLS for antipop_ev | Defined. |
+| Missing space before "Birk (2024)"; reference title casing (Ontario, Interprovincial); Rosenthal 2007 printed "Technical report" twice; OLG citation order | Fixed. |
